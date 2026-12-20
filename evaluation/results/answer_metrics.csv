@@ -1,0 +1,4 @@
+config,label,questions,answer_accuracy,false_abstention_rate,abstention_accuracy,citation_precision,answers_with_citation,answers_with_unsupported_numbers,overall_accuracy,mean_latency_ms,generation
+baseline_text_semantic,Baseline: plain text + semantic,27,0.087,0.13,1.0,0.95,1.0,0.5,0.222,5518.4,{'llm': 27}
+table_aware_semantic,Table-aware + semantic,27,0.957,0.0,1.0,0.913,1.0,0.043,0.963,5443.3,{'llm': 27}
+table_aware_hybrid,Table-aware + hybrid (IndusAI default),27,1.0,0.0,1.0,0.935,1.0,0.087,1.0,5561.2,{'llm': 27}

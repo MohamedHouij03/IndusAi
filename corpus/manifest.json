@@ -1,0 +1,49 @@
+{
+  "name": "IndusAI corpus - STMicroelectronics N-channel power MOSFET datasheets",
+  "equipment_category": "Power semiconductors (N-channel power MOSFETs used in industrial switching, motor drives and DC-DC converters)",
+  "language": "en",
+  "total_pages": 38,
+  "verified_on": "2026-12-05",
+  "redistribution": "The PDFs are copyrighted by STMicroelectronics ('All rights reserved'). They are NOT committed to this repository. Run `python scripts/download_corpus.py` to fetch them from the official st.com URLs; the script verifies the SHA-256 checksums below.",
+  "documents": [
+    {
+      "id": "stp16nf06",
+      "title": "STP16NF06 / STP16NF06FP - N-channel 60 V, 0.08 Ω, 16 A STripFET II Power MOSFET (datasheet, Rev 8, February 2007)",
+      "manufacturer": "STMicroelectronics",
+      "filename": "stp16nf06.pdf",
+      "format": "PDF (text layer)",
+      "page_count": 14,
+      "category": "technical_datasheet",
+      "language": "en",
+      "source_url": "https://www.st.com/resource/en/datasheet/stp16nf06.pdf",
+      "sha256": "02270628658b7fa55f7958eb7075daa73e69b8d53d3f5bdcf649c33edc84cf9c",
+      "notes": "Two package variants (TO-220 and TO-220FP) with different current and power ratings. Downloaded from the official URL on 2026-12-05."
+    },
+    {
+      "id": "stp60nf06",
+      "title": "STP60NF06 - N-channel 60 V, 0.014 Ω, 60 A STripFET II Power MOSFET (datasheet, Rev 6, March 2007)",
+      "manufacturer": "STMicroelectronics",
+      "filename": "stp60nf06.pdf",
+      "format": "PDF (text layer)",
+      "page_count": 12,
+      "category": "technical_datasheet",
+      "language": "en",
+      "source_url": "https://www.st.com/resource/en/datasheet/stp60nf06.pdf",
+      "sha256": "b6d69d68066e674bbdc94f7f8c5633a951cc03a6b970bccf31fec975c9889dd7",
+      "notes": "The value of 'Max. operating junction temperature' shares a merged table cell with the storage temperature. Downloaded from the official URL on 2026-12-05."
+    },
+    {
+      "id": "stp40nf10",
+      "title": "STP40NF10 - N-channel 100 V, 0.025 Ω, 50 A low gate charge STripFET II Power MOSFET (datasheet, Doc ID 11096 Rev 5, November 2010)",
+      "manufacturer": "STMicroelectronics",
+      "filename": "stp40nf10.pdf",
+      "format": "PDF (text layer)",
+      "page_count": 12,
+      "category": "technical_datasheet",
+      "language": "en",
+      "source_url": "https://www.st.com/resource/en/datasheet/stp40nf10.pdf",
+      "sha256": "53b7412da93d969f1c0b4f7cf89a116c74981caec9c33952a2e90a6247ea28b0",
+      "notes": "Only 100 V device of the corpus. Downloaded from the official URL on 2026-12-05."
+    }
+  ]
+}

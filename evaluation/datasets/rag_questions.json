@@ -1,0 +1,203 @@
+{
+  "description": "IndusAI RAG evaluation set over the 3-datasheet academic corpus (corpus/manifest.json). Every expected fact was read in the PDF text and is re-verified automatically by scripts/evaluate_rag.py before any run (key facts must occur on the labelled pages; terms of unanswerable questions must be absent from the whole corpus).",
+  "matching_rules": {
+    "key_facts": "Each entry of key_facts is a group of acceptable spellings; the answer is correct when every group is found (case-insensitive, whitespace-insensitive, numbers matched as whole numbers).",
+    "relevant": "Each entry is a group {document, pages}: the group is satisfied when a retrieved chunk comes from one of those pages. Recall@k = satisfied groups / groups.",
+    "unanswerable": "The correct behaviour is status insufficient_information; absent_terms are verified absent from the corpus."
+  },
+  "questions": [
+    {
+      "id": "T1", "academic": true, "type": "direct_fact",
+      "question": "What is the maximum drain-source voltage of the STP40NF10?",
+      "expected_answer": "100 V (VDS, absolute maximum rating with VGS = 0).",
+      "key_facts": [["100 V", "100V"]],
+      "relevant": [{"document": "stp40nf10.pdf", "pages": [3, 1]}]
+    },
+    {
+      "id": "T2", "academic": true, "type": "fact_with_conditions",
+      "question": "What is the maximum static drain-source on-resistance of the STP60NF06 and under which test conditions is it specified?",
+      "expected_answer": "RDS(on) max 0.016 Ω (typ 0.014 Ω) at VGS = 10 V, ID = 30 A (TCASE = 25 °C).",
+      "key_facts": [["0.016"], ["10 V", "10V"], ["30 A", "30A"]],
+      "relevant": [{"document": "stp60nf06.pdf", "pages": [4]}]
+    },
+    {
+      "id": "T3", "academic": true, "type": "multi_document_comparison",
+      "question": "Compare the continuous drain current at TC = 25 °C of the STP16NF06 and of the STP60NF06.",
+      "expected_answer": "STP16NF06: 16 A in TO-220 (11 A in TO-220FP); STP60NF06: 60 A.",
+      "key_facts": [["16 A", "16A"], ["60 A", "60A"]],
+      "relevant": [{"document": "stp16nf06.pdf", "pages": [3, 1]}, {"document": "stp60nf06.pdf", "pages": [3, 1]}]
+    },
+    {
+      "id": "T4", "academic": true, "type": "paraphrase",
+      "question": "How much power can the 100 V transistor dissipate when its case is held at 25 degrees?",
+      "expected_answer": "150 W (PTOT, total dissipation at TC = 25 °C, STP40NF10).",
+      "key_facts": [["150 W", "150W"]],
+      "relevant": [{"document": "stp40nf10.pdf", "pages": [3]}]
+    },
+    {
+      "id": "T5", "academic": true, "type": "unanswerable",
+      "question": "What is the MTBF (mean time between failures) of the STP60NF06?",
+      "expected_answer": "Not documented: the corpus contains no MTBF or reliability figure; the assistant must say the information is insufficient.",
+      "unanswerable": true,
+      "absent_terms": ["MTBF", "mean time between failures", "failure rate", "FIT"],
+      "relevant": []
+    },
+    {
+      "id": "E01", "type": "direct_fact",
+      "question": "What is the single pulse avalanche energy of the STP60NF06?",
+      "expected_answer": "EAS = 370 mJ (starting Tj = 25 °C, Id = Iar, Vdd = 30 V).",
+      "key_facts": [["370"]],
+      "relevant": [{"document": "stp60nf06.pdf", "pages": [3]}]
+    },
+    {
+      "id": "E02", "type": "direct_fact",
+      "question": "What is the single pulse avalanche energy rating of the STP40NF10?",
+      "expected_answer": "EAS = 385 mJ (starting Tj = 25 °C, ID = 50 A, VDD = 25 V).",
+      "key_facts": [["385"]],
+      "relevant": [{"document": "stp40nf10.pdf", "pages": [3]}]
+    },
+    {
+      "id": "E03", "type": "direct_fact",
+      "question": "What is the insulation withstand voltage of the STP16NF06FP?",
+      "expected_answer": "VISO = 2500 V (DC), TO-220FP package only.",
+      "key_facts": [["2500"]],
+      "relevant": [{"document": "stp16nf06.pdf", "pages": [3]}]
+    },
+    {
+      "id": "E04", "type": "table_min_typ_max",
+      "question": "What are the minimum, typical and maximum gate threshold voltages of the STP40NF10?",
+      "expected_answer": "VGS(th) 2 V min, 3 V typ, 4 V max at VDS = VGS, ID = 250 µA.",
+      "key_facts": [["2"], ["3"], ["4"]],
+      "relevant": [{"document": "stp40nf10.pdf", "pages": [4]}]
+    },
+    {
+      "id": "E05", "type": "direct_fact",
+      "question": "What is the junction-to-case thermal resistance of the STP60NF06?",
+      "expected_answer": "Rthj-case = 1.36 °C/W max.",
+      "key_facts": [["1.36"]],
+      "relevant": [{"document": "stp60nf06.pdf", "pages": [3]}]
+    },
+    {
+      "id": "E06", "type": "table_variants",
+      "question": "What is the junction-to-case thermal resistance of the STP16NF06 in the TO-220 and in the TO-220FP package?",
+      "expected_answer": "3.33 °C/W (TO-220) and 6 °C/W (TO-220FP).",
+      "key_facts": [["3.33"], ["6 °C/W", "6°C/W", "6 C/W"]],
+      "relevant": [{"document": "stp16nf06.pdf", "pages": [3]}]
+    },
+    {
+      "id": "E07", "type": "fact_with_conditions",
+      "question": "What is the input capacitance of the STP40NF10 and its test conditions?",
+      "expected_answer": "Ciss = 2180 pF typ at VDS = 25 V, f = 1 MHz, VGS = 0.",
+      "key_facts": [["2180"], ["25 V", "25V"], ["1 MHz", "1MHz"]],
+      "relevant": [{"document": "stp40nf10.pdf", "pages": [4]}]
+    },
+    {
+      "id": "E08", "type": "direct_fact",
+      "question": "What is the reverse recovery time of the STP60NF06 body diode?",
+      "expected_answer": "trr = 70 ns (ISD = 60 A, VDD = 30 V, di/dt = 100 A/µs, Tj = 150 °C).",
+      "key_facts": [["70"]],
+      "relevant": [{"document": "stp60nf06.pdf", "pages": [5]}]
+    },
+    {
+      "id": "E09", "type": "direct_fact",
+      "question": "What is the reverse recovery charge of the STP40NF10?",
+      "expected_answer": "Qrr = 250 nC (ISD = 50 A, VDD = 25 V, di/dt = 100 A/µs, Tj = 150 °C).",
+      "key_facts": [["250"]],
+      "relevant": [{"document": "stp40nf10.pdf", "pages": [5]}]
+    },
+    {
+      "id": "E10", "type": "table_min_typ_max",
+      "question": "What is the total gate charge of the STP16NF06?",
+      "expected_answer": "Qg = 10 nC typ, 13 nC max (VDD = 48 V, ID = 16 A, VGS = 10 V).",
+      "key_facts": [["10"], ["13"]],
+      "relevant": [{"document": "stp16nf06.pdf", "pages": [4]}]
+    },
+    {
+      "id": "E11", "type": "direct_fact",
+      "question": "What is the pulsed drain current rating of the STP60NF06?",
+      "expected_answer": "IDM = 240 A (pulse width limited by safe operating area).",
+      "key_facts": [["240"]],
+      "relevant": [{"document": "stp60nf06.pdf", "pages": [3]}]
+    },
+    {
+      "id": "E12", "type": "direct_fact",
+      "question": "What is the junction-to-ambient thermal resistance of the STP40NF10?",
+      "expected_answer": "Rthj-a = 62.5 °C/W max.",
+      "key_facts": [["62.5"]],
+      "relevant": [{"document": "stp40nf10.pdf", "pages": [3]}]
+    },
+    {
+      "id": "E13", "type": "paraphrase",
+      "question": "How long does the 100 V device take to start switching on after the gate signal is applied?",
+      "expected_answer": "Turn-on delay time td(on) = 21 ns typ (VDD = 50 V, ID = 25 A, RG = 4.7 Ω, VGS = 10 V), STP40NF10.",
+      "key_facts": [["21"]],
+      "relevant": [{"document": "stp40nf10.pdf", "pages": [4]}]
+    },
+    {
+      "id": "E14", "type": "direct_fact",
+      "question": "What is the forward on voltage of the STP60NF06 source-drain diode?",
+      "expected_answer": "VSD = 1.3 V max (ISD = 60 A, VGS = 0).",
+      "key_facts": [["1.3"]],
+      "relevant": [{"document": "stp60nf06.pdf", "pages": [5]}]
+    },
+    {
+      "id": "E15", "type": "direct_fact",
+      "question": "What is the forward transconductance of the STP16NF06?",
+      "expected_answer": "gfs = 6.5 S typ (VDS = 15 V, ID = 8 A).",
+      "key_facts": [["6.5"]],
+      "relevant": [{"document": "stp16nf06.pdf", "pages": [4]}]
+    },
+    {
+      "id": "E16", "type": "direct_fact",
+      "question": "What is the power derating factor of the STP60NF06?",
+      "expected_answer": "0.74 W/°C.",
+      "key_facts": [["0.74"]],
+      "relevant": [{"document": "stp60nf06.pdf", "pages": [3]}]
+    },
+    {
+      "id": "E17", "type": "direct_fact",
+      "question": "What is the storage temperature range of the STP40NF10?",
+      "expected_answer": "Tstg = -55 to 175 °C.",
+      "key_facts": [["55"], ["175"]],
+      "relevant": [{"document": "stp40nf10.pdf", "pages": [3]}]
+    },
+    {
+      "id": "E18", "type": "fact_with_conditions",
+      "question": "What is the maximum on-resistance of the STP16NF06 and at which gate voltage and drain current is it measured?",
+      "expected_answer": "RDS(on) max 0.1 Ω (typ 0.08 Ω) at VGS = 10 V, ID = 8 A.",
+      "key_facts": [["0.1"], ["10 V", "10V"], ["8 A", "8A"]],
+      "relevant": [{"document": "stp16nf06.pdf", "pages": [4, 1]}]
+    },
+    {
+      "id": "E19", "type": "multi_document_comparison",
+      "question": "Compare the maximum drain-source on-resistance of the STP60NF06 and the STP40NF10.",
+      "expected_answer": "STP60NF06: 0.016 Ω max at VGS = 10 V, ID = 30 A; STP40NF10: 0.028 Ω max at VGS = 10 V, ID = 25 A.",
+      "key_facts": [["0.016"], ["0.028"]],
+      "relevant": [{"document": "stp60nf06.pdf", "pages": [4, 1]}, {"document": "stp40nf10.pdf", "pages": [4]}]
+    },
+    {
+      "id": "U01", "type": "unanswerable",
+      "question": "What is the unit price of the STP40NF10 for an order of 1000 pieces?",
+      "expected_answer": "Not documented (no pricing information in the datasheets).",
+      "unanswerable": true,
+      "absent_terms": ["price", "USD", "EUR", "$"],
+      "relevant": []
+    },
+    {
+      "id": "U02", "type": "unanswerable",
+      "question": "What is the moisture sensitivity level (MSL) of the STP16NF06?",
+      "expected_answer": "Not documented.",
+      "unanswerable": true,
+      "absent_terms": ["moisture", "MSL"],
+      "relevant": []
+    },
+    {
+      "id": "U03", "type": "unanswerable",
+      "question": "What is the expected operating lifetime in hours of the STP60NF06 at 100 °C?",
+      "expected_answer": "Not documented (no lifetime or reliability data).",
+      "unanswerable": true,
+      "absent_terms": ["lifetime", "life time", "hours", "reliability"],
+      "relevant": []
+    }
+  ]
+}

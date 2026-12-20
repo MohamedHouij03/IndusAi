@@ -1,0 +1,35 @@
+/* Application shell. Only data-testid attributes and .st-key-* classes (set by `key=` on containers) are
+   targeted: they are part of Streamlit's public testing surface, unlike generated class names. */
+
+html, body { font-feature-settings: "tnum" 1, "ss02" 1; -webkit-font-smoothing: antialiased; }
+
+/* -- Streamlit chrome ------------------------------------------------------------------------ */
+[data-testid="stDecoration"], [data-testid="stAppDeployButton"], [data-testid="stMainMenu"],
+[data-testid="stStatusWidget"] { display: none !important; }
+[data-testid="stHeader"] { background: transparent; height: 2.25rem; }
+
+/* -- Main canvas -------------------------------------------------------------------------------- */
+[data-testid="stMain"] { background: var(--ia-bg); }
+[data-testid="stMainBlockContainer"] {
+  padding: 1.75rem 3rem 3rem 3rem;
+  max-width: 1440px;
+}
+[data-testid="stVerticalBlock"] { gap: 0.875rem; }
+
+/* -- Sidebar ------------------------------------------------------------------------------------ */
+[data-testid="stSidebar"] { background: var(--ia-sidebar); border-right: 1px solid var(--ia-border-soft); }
+[data-testid="stSidebar"][aria-expanded="true"] { min-width: 244px !important; max-width: 244px !important; }
+[data-testid="stSidebarContent"] { padding-top: 0; }
+[data-testid="stSidebarUserContent"] { padding: 0.25rem 0.75rem 1rem 0.75rem; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.125rem; }
+[data-testid="stSidebarHeader"] { height: 2.25rem; padding: 0.5rem 0.75rem 0 0.75rem; }
+
+/* -- Typography --------------------------------------------------------------------------------- */
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { font-size: 14px; line-height: 1.55; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--ia-muted); font-size: 12px; }
+[data-testid="stWidgetLabel"] p { font-size: 12px; color: var(--ia-text-2); font-weight: 400; }
+code, pre, kbd { font-family: var(--ia-mono) !important; }
+
+@media (max-width: 1400px) {
+  [data-testid="stMainBlockContainer"] { padding: 1rem 1.25rem 1.5rem 1.25rem; }
+}

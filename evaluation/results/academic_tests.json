@@ -1,0 +1,482 @@
+{
+  "kind": "academic_tests",
+  "description": "Mandatory tests T1-T5",
+  "generated_at": "2026-12-19T18:38:33+00:00",
+  "llm": "ollama:llama3.1:8b",
+  "generation": {
+    "llm": 5
+  },
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_dimension": 384,
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "top_k": 5,
+  "threshold": 0.8,
+  "corpus": [
+    {
+      "document": "stp16nf06.pdf",
+      "title": "STP16NF06 / STP16NF06FP - N-channel 60 V, 0.08 Ω, 16 A STripFET II Power MOSFET (datasheet, Rev 8, February 2007)",
+      "sha256": "02270628658b7fa55f7958eb7075daa73e69b8d53d3f5bdcf649c33edc84cf9c",
+      "source_url": "https://www.st.com/resource/en/datasheet/stp16nf06.pdf"
+    },
+    {
+      "document": "stp60nf06.pdf",
+      "title": "STP60NF06 - N-channel 60 V, 0.014 Ω, 60 A STripFET II Power MOSFET (datasheet, Rev 6, March 2007)",
+      "sha256": "b6d69d68066e674bbdc94f7f8c5633a951cc03a6b970bccf31fec975c9889dd7",
+      "source_url": "https://www.st.com/resource/en/datasheet/stp60nf06.pdf"
+    },
+    {
+      "document": "stp40nf10.pdf",
+      "title": "STP40NF10 - N-channel 100 V, 0.025 Ω, 50 A low gate charge STripFET II Power MOSFET (datasheet, Doc ID 11096 Rev 5, November 2010)",
+      "sha256": "53b7412da93d969f1c0b4f7cf89a116c74981caec9c33952a2e90a6247ea28b0",
+      "source_url": "https://www.st.com/resource/en/datasheet/stp40nf10.pdf"
+    }
+  ],
+  "parsing_mode": "table_aware",
+  "retrieval_mode": "hybrid",
+  "tests": [
+    {
+      "id": "T1",
+      "type": "direct_fact",
+      "question": "What is the maximum drain-source voltage of the STP40NF10?",
+      "expected_answer": "100 V (VDS, absolute maximum rating with VGS = 0).",
+      "expected_sources": [
+        {
+          "document": "stp40nf10.pdf",
+          "page": 3
+        }
+      ],
+      "status": "answered",
+      "answer": "The maximum drain-source voltage of the STP40NF10 is 100 V [S2].",
+      "citations": [
+        {
+          "document": "stp40nf10.pdf",
+          "page": 3
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "unsupported_information": [],
+      "missing_information": null,
+      "best_similarity": 0.8894,
+      "threshold": 0.8,
+      "latency_ms": 5027.6,
+      "timings_ms": {
+        "retrieval": 123.3,
+        "augmentation": 1.3,
+        "generation": 4902.9,
+        "total": 5027.6
+      },
+      "engine": "ollama:llama3.1:8b",
+      "generation": "llm",
+      "llm_error": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document": "stp40nf10.pdf",
+          "page": 7,
+          "chunk_id": "stp40nf10::p7::c9",
+          "cosine_similarity": 0.8894,
+          "bm25": 6.7799,
+          "rrf": 0.03252,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "stp40nf10.pdf",
+          "page": 3,
+          "chunk_id": "stp40nf10::p3::c2",
+          "cosine_similarity": 0.8748,
+          "bm25": 7.0542,
+          "rrf": 0.03202,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "document": "stp40nf10.pdf",
+          "page": 4,
+          "chunk_id": "stp40nf10::p4::c4",
+          "cosine_similarity": 0.8822,
+          "bm25": 5.5753,
+          "rrf": 0.03151,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "stp40nf10.pdf",
+          "page": 5,
+          "chunk_id": "stp40nf10::p5::c7",
+          "cosine_similarity": 0.8642,
+          "bm25": 4.8809,
+          "rrf": 0.02985,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "stp40nf10.pdf",
+          "page": 6,
+          "chunk_id": "stp40nf10::p6::c8",
+          "cosine_similarity": 0.8734,
+          "bm25": 3.9477,
+          "rrf": 0.02947,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "type": "fact_with_conditions",
+      "question": "What is the maximum static drain-source on-resistance of the STP60NF06 and under which test conditions is it specified?",
+      "expected_answer": "RDS(on) max 0.016 Ω (typ 0.014 Ω) at VGS = 10 V, ID = 30 A (TCASE = 25 °C).",
+      "expected_sources": [
+        {
+          "document": "stp60nf06.pdf",
+          "page": 4
+        }
+      ],
+      "status": "answered",
+      "answer": "The maximum static drain-source on-resistance of the STP60NF06 is 0.016 Ω, measured at VGS = 10 V, ID = 30 A [S1].",
+      "citations": [
+        {
+          "document": "stp60nf06.pdf",
+          "page": 4
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "unsupported_information": [],
+      "missing_information": null,
+      "best_similarity": 0.8802,
+      "threshold": 0.8,
+      "latency_ms": 5855.8,
+      "timings_ms": {
+        "retrieval": 133.1,
+        "augmentation": 0.9,
+        "generation": 5721.8,
+        "total": 5855.8
+      },
+      "engine": "ollama:llama3.1:8b",
+      "generation": "llm",
+      "llm_error": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document": "stp60nf06.pdf",
+          "page": 4,
+          "chunk_id": "stp60nf06::p4::c5",
+          "cosine_similarity": 0.8802,
+          "bm25": 12.9503,
+          "rrf": 0.03279,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "stp16nf06.pdf",
+          "page": 4,
+          "chunk_id": "stp16nf06::p4::c5",
+          "cosine_similarity": 0.872,
+          "bm25": 11.9273,
+          "rrf": 0.03226,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "stp16nf06.pdf",
+          "page": 7,
+          "chunk_id": "stp16nf06::p7::c10",
+          "cosine_similarity": 0.8692,
+          "bm25": 9.1396,
+          "rrf": 0.0315,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "stp60nf06.pdf",
+          "page": 5,
+          "chunk_id": "stp60nf06::p5::c8",
+          "cosine_similarity": 0.8663,
+          "bm25": 7.502,
+          "rrf": 0.03078,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "stp60nf06.pdf",
+          "page": 6,
+          "chunk_id": "stp60nf06::p6::c9",
+          "cosine_similarity": 0.8651,
+          "bm25": 9.0106,
+          "rrf": 0.03054,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "type": "multi_document_comparison",
+      "question": "Compare the continuous drain current at TC = 25 °C of the STP16NF06 and of the STP60NF06.",
+      "expected_answer": "STP16NF06: 16 A in TO-220 (11 A in TO-220FP); STP60NF06: 60 A.",
+      "expected_sources": [
+        {
+          "document": "stp16nf06.pdf",
+          "page": 3
+        },
+        {
+          "document": "stp60nf06.pdf",
+          "page": 3
+        }
+      ],
+      "status": "answered",
+      "answer": "The continuous drain current at TC = 25 °C of the STP16NF06 is 16 A [S1], and of the STP60NF06 is 60 A [S2].",
+      "citations": [
+        {
+          "document": "stp16nf06.pdf",
+          "page": 3
+        },
+        {
+          "document": "stp60nf06.pdf",
+          "page": 3
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "unsupported_information": [],
+      "missing_information": null,
+      "best_similarity": 0.8861,
+      "threshold": 0.8,
+      "latency_ms": 4918.3,
+      "timings_ms": {
+        "retrieval": 178.6,
+        "augmentation": 1.8,
+        "generation": 4737.8,
+        "total": 4918.3
+      },
+      "engine": "ollama:llama3.1:8b",
+      "generation": "llm",
+      "llm_error": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document": "stp16nf06.pdf",
+          "page": 3,
+          "chunk_id": "stp16nf06::p3::c3",
+          "cosine_similarity": 0.8861,
+          "bm25": 15.0305,
+          "rrf": 0.03279,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "stp60nf06.pdf",
+          "page": 3,
+          "chunk_id": "stp60nf06::p3::c3",
+          "cosine_similarity": 0.8799,
+          "bm25": 11.1754,
+          "rrf": 0.03175,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "document": "stp60nf06.pdf",
+          "page": 4,
+          "chunk_id": "stp60nf06::p4::c5",
+          "cosine_similarity": 0.8758,
+          "bm25": 8.3972,
+          "rrf": 0.03101,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "stp16nf06.pdf",
+          "page": 4,
+          "chunk_id": "stp16nf06::p4::c5",
+          "cosine_similarity": 0.8739,
+          "bm25": 8.175,
+          "rrf": 0.03054,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "stp16nf06.pdf",
+          "page": 7,
+          "chunk_id": "stp16nf06::p7::c10",
+          "cosine_similarity": 0.881,
+          "bm25": 2.6849,
+          "rrf": 0.02912,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "type": "paraphrase",
+      "question": "How much power can the 100 V transistor dissipate when its case is held at 25 degrees?",
+      "expected_answer": "150 W (PTOT, total dissipation at TC = 25 °C, STP40NF10).",
+      "expected_sources": [
+        {
+          "document": "stp40nf10.pdf",
+          "page": 3
+        }
+      ],
+      "status": "answered",
+      "answer": "The 100 V transistor can dissipate 150 W when its case is held at 25 °C [S3].",
+      "citations": [
+        {
+          "document": "stp40nf10.pdf",
+          "page": 3
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "unsupported_information": [],
+      "missing_information": null,
+      "best_similarity": 0.8349,
+      "threshold": 0.8,
+      "latency_ms": 5216.3,
+      "timings_ms": {
+        "retrieval": 134.6,
+        "augmentation": 1.6,
+        "generation": 5080.1,
+        "total": 5216.3
+      },
+      "engine": "ollama:llama3.1:8b",
+      "generation": "llm",
+      "llm_error": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document": "stp40nf10.pdf",
+          "page": 5,
+          "chunk_id": "stp40nf10::p5::c7",
+          "cosine_similarity": 0.8333,
+          "bm25": 3.0275,
+          "rrf": 0.03128,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "stp40nf10.pdf",
+          "page": 1,
+          "chunk_id": "stp40nf10::p1::c0",
+          "cosine_similarity": 0.8287,
+          "bm25": 4.3178,
+          "rrf": 0.03126,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "stp40nf10.pdf",
+          "page": 3,
+          "chunk_id": "stp40nf10::p3::c2",
+          "cosine_similarity": 0.8349,
+          "bm25": 2.5955,
+          "rrf": 0.0311,
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "document": "stp60nf06.pdf",
+          "page": 3,
+          "chunk_id": "stp60nf06::p3::c4",
+          "cosine_similarity": 0.8254,
+          "bm25": 4.7125,
+          "rrf": 0.03105,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "stp40nf10.pdf",
+          "page": 3,
+          "chunk_id": "stp40nf10::p3::c3",
+          "cosine_similarity": 0.8222,
+          "bm25": 6.206,
+          "rrf": 0.03089,
+          "relevant": true
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "type": "unanswerable",
+      "question": "What is the MTBF (mean time between failures) of the STP60NF06?",
+      "expected_answer": "Not documented: the corpus contains no MTBF or reliability figure; the assistant must say the information is insufficient.",
+      "expected_sources": [],
+      "status": "insufficient_information",
+      "answer": "Insufficient information",
+      "citations": [],
+      "retrieval_hit": null,
+      "citation_correct": true,
+      "answer_correct": true,
+      "unsupported_information": [],
+      "missing_information": "MTBF (mean time between failures) of the STP60NF06",
+      "best_similarity": 0.8568,
+      "threshold": 0.8,
+      "latency_ms": 4748.4,
+      "timings_ms": {
+        "retrieval": 153.4,
+        "augmentation": 1.1,
+        "generation": 4593.7,
+        "total": 4748.4
+      },
+      "engine": "ollama:llama3.1:8b",
+      "generation": "llm",
+      "llm_error": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document": "stp60nf06.pdf",
+          "page": 8,
+          "chunk_id": "stp60nf06::p8::c11",
+          "cosine_similarity": 0.8506,
+          "bm25": 3.3262,
+          "rrf": 0.03151,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "stp60nf06.pdf",
+          "page": 4,
+          "chunk_id": "stp60nf06::p4::c7",
+          "cosine_similarity": 0.8497,
+          "bm25": 3.5499,
+          "rrf": 0.0311,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "stp16nf06.pdf",
+          "page": 9,
+          "chunk_id": "stp16nf06::p9::c12",
+          "cosine_similarity": 0.8524,
+          "bm25": 1.8942,
+          "rrf": 0.03058,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "stp60nf06.pdf",
+          "page": 11,
+          "chunk_id": "stp60nf06::p11::c14",
+          "cosine_similarity": 0.8568,
+          "bm25": 1.4011,
+          "rrf": 0.03009,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "stp16nf06.pdf",
+          "page": 4,
+          "chunk_id": "stp16nf06::p4::c6",
+          "cosine_similarity": 0.8454,
+          "bm25": 2.2194,
+          "rrf": 0.02927,
+          "relevant": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+/* IndusAI design tokens - "Paper".
+   A quiet light palette: warm white surfaces, ink text, one restrained accent. Status colours are muted and
+   only used for meaning. Mirrors .streamlit/config.toml (theme section). Spacing follows a 4px grid. */
+:root {
+  --ia-bg: #FCFCFB;
+  --ia-surface: #F6F6F4;
+  --ia-elevated: #EFEFEC;
+  --ia-sidebar: #F7F7F5;
+  --ia-border: #E2E1DD;
+  --ia-border-soft: #ECEBE8;
+  --ia-grid: transparent;
+
+  --ia-accent: #1F1F1D;
+  --ia-accent-hover: #3A3A37;
+  --ia-accent-soft: rgba(31, 31, 29, 0.06);
+
+  --ia-text: #1F1F1D;
+  --ia-text-2: #5C5B57;
+  --ia-muted: #8A8984;
+
+  --ia-ok: #3E7B58;
+  --ia-warn: #9A6B1F;
+  --ia-error: #B0413E;
+  --ia-info: #44698F;
+  --ia-ok-soft: rgba(62, 123, 88, 0.08);
+  --ia-warn-soft: rgba(154, 107, 31, 0.08);
+  --ia-error-soft: rgba(176, 65, 62, 0.08);
+  --ia-info-soft: rgba(68, 105, 143, 0.08);
+
+  --ia-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ia-mono: 'IBM Plex Mono', 'IBM Plex Sans', Consolas, 'Courier New', monospace;
+
+  --ia-s1: 4px; --ia-s2: 8px; --ia-s3: 12px; --ia-s4: 16px; --ia-s5: 20px; --ia-s6: 24px; --ia-s8: 32px;
+  --ia-radius: 6px;
+  --ia-radius-lg: 10px;
+}

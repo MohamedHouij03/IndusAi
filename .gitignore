@@ -1,0 +1,46 @@
+# Secrets: env files, keys and credentials
+.env
+.env.*
+*.env
+old-project-env-backup.env
+*.pem
+*.key
+*.p12
+*.pfx
+secrets*
+credentials*.json
+service-account*.json
+
+# Local data: SQLite database, uploaded files, vector indexes (application and evaluation)
+data/
+*.db
+*.sqlite3
+chroma/
+vector_store/
+
+# Corpus PDFs: copyrighted, downloaded with scripts/download_corpus.py (only the manifest is versioned)
+corpus/pdfs/
+*.new.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
